@@ -1,3 +1,4 @@
+import cors from 'cors';
 import {summarize} from './extras.js';
 import {createClient} from 'redis';
 import webpush from 'web-push';
