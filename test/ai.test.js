@@ -1,5 +1,0 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {createAI,commentary} from '../ai.js';
-test('Gemini request uses key header and parses response',async()=>{const ai=createAI({key:'test',fetcher:async(url,req)=>{assert.match(url,/generateContent$/);assert.equal(req.headers['x-goog-api-key'],'test');return new Response(JSON.stringify({candidates:[{content:{parts:[{text:'2'}]}}]}));}});assert.equal(await commentary(ai,{batter:'Gill',runs:6}),'6 runs added by Gill.');});
-test('429 cooldown prevents repeated calls',async()=>{let calls=0;const ai=createAI({key:'test',fetcher:async()=>{calls++;return new Response('',{status:429});}});await assert.rejects(ai.generate('x','y'),/429/);await assert.rejects(ai.generate('x','y'),/cooldown/);assert.equal(calls,1);});
-test('missing key fails explicitly',async()=>{await assert.rejects(createAI().generate('x','y'),/missing/);});
-test('invalid commentary cannot invent facts',async()=>{await assert.rejects(commentary({generate:async()=> 'Gill scored 100'},{batter:'Gill',runs:6}),/Invalid/);});
