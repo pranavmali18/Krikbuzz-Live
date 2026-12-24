@@ -1,0 +1,8 @@
+{
+  "name": "krikbuzz-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev": "vite --open", "dev:edge": "node scripts/edge.js", "build": "vite build", "preview": "vite preview --open"},
+  "devDependencies": {"vite": "^6.4.1"}
+}
